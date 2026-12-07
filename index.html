@@ -8,7 +8,7 @@
 </head>
 <body>
 
-<main id="telaApresentacao" class="tela-apresentacao">
+<main id="telaApresentacao" class="tela-apresentacao" style="display: none;">
     <header class="apresentacao-topo">
         <div class="apresentacao-marca">
             <span class="apresentacao-sigla">LAR DOCE LAR</span>
@@ -136,7 +136,6 @@
             </div>
 
             <div class="carrossel-topo-acoes">
-                <button type="button" class="btn-inicio-carrossel" onclick="voltarParaApresentacao()" aria-label="Voltar à apresentação da empresa">🏠 Início</button>
                 <div class="pesquisa-carrossel">
                     <input
                         type="text"
@@ -209,8 +208,7 @@
                 <div>
                     <h3>Escolha o pagamento</h3>
                     <p>
-                        Na finalização, escolha pagamento à vista, com 4,9% de desconto,
-                        ou pagamento a prazo pelo preço cadastrado.
+                        Na finalização, escolha pagamento à vista ou a prazo pelo preço cadastrado no sistema.
                     </p>
                 </div>
             </article>
@@ -537,7 +535,7 @@
                             >
                             <span>
                                 <strong>À vista</strong>
-                                <small>4,9% de desconto</small>
+                                <small>Preço cadastrado</small>
                             </span>
                         </label>
 
@@ -611,8 +609,14 @@
             </div>
 
             <div class="acoes-pedido-concluido">
-                <button class="btn btn-whatsapp-pedido acao-confirmacao-principal" type="button" onclick="enviarPedidoConcluidoWhatsApp()">
-                    💬 Enviar pelo WhatsApp
+                <button class="btn btn-whatsapp-pedido acao-confirmacao-principal" type="button" onclick="enviarPedidoConcluidoWhatsApp('5566984397034', 'Paulo')">
+                    💬 WhatsApp Paulo
+                </button>
+                <button class="btn btn-whatsapp-pedido acao-confirmacao-principal" type="button" onclick="enviarPedidoConcluidoWhatsApp('5566992236417', 'Sivania')">
+                    💬 WhatsApp Sivania
+                </button>
+                <button class="btn btn-whatsapp-pedido acao-confirmacao-principal" type="button" onclick="enviarPedidoConcluidoWhatsApp('5566992389287', 'Agenor')">
+                    💬 WhatsApp Agenor
                 </button>
                 <button class="btn btn-pdf-pedido" type="button" onclick="baixarPdfPedidoConcluido()">
                     📄 Baixar PDF
@@ -630,8 +634,8 @@
             <div id="resumoPedidoConcluido" class="resumo-pedido-concluido"></div>
 
             <p class="nota-pdf-whatsapp">
+                Escolha para qual vendedor deseja enviar pelo WhatsApp (Paulo, Sivania ou Agenor).
                 O PDF só será baixado quando você escolher “Baixar PDF”.
-                O WhatsApp abrirá com o resumo do pedido pronto para envio.
             </p>
         </div>
     </div>
@@ -843,17 +847,17 @@
 </div>
 
 <script src="js/config.js?v=20260731-1745"></script>
-<script src="js/state.js?v=20260806-apresentacao-01"></script>
+<script src="js/state.js?v=20260814-sem-desconto-01"></script>
 <script src="js/utils.js?v=20260731-1745"></script>
 <script src="js/api.js?v=20260731-1745"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="js/clientes.js?v=20260731-1745"></script>
-<script src="js/pdf-whatsapp.js?v=20260731-1745"></script>
-<script src="js/pedidos.js?v=20260808-whatsapp-empresa-02"></script>
-<script src="js/historico.js?v=20260731-1745"></script>
-<script src="js/carrossel.js?v=20260813-fotos-admin-mobile-01"></script>
+<script src="js/pdf-whatsapp.js?v=20260814-vendedores-01"></script>
+<script src="js/pedidos.js?v=20260814-vendedores-01"></script>
+<script src="js/historico.js?v=20260814-vendedores-01"></script>
+<script src="js/carrossel.js?v=20260814-sem-desconto-01"></script>
 <script src="js/admin.js?v=20260805-sem-retomada"></script>
 <script src="js/admin-dashboard.js?v=20260731-1745"></script>
-<script src="js/app.js?v=20260806-apresentacao-01"></script>
+<script src="js/app.js?v=20260814-direto-01"></script>
 </body>
 </html>
