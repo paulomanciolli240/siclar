@@ -248,15 +248,10 @@ function nomeFotoPermitidoCarrossel(valor) {
         .pop()
         .trim();
 
-    // Só nomes reais de arquivo JPG/PNG são considerados fotos.
-    // Isso impede que valores como SIM, NÃO, 1 etc. gerem requisições.
     if (!/\.(?:jpg|png)$/i.test(nomeArquivo)) {
         return false;
     }
 
-    // Regra SICLAR: arquivos puramente numéricos não devem sequer ser procurados.
-    // Bloqueados: 123.jpg, 123.png, imagens/123.jpg.
-    // Permitidos: a123.jpg, a123.png, cimento votoran.jpg.
     if (/^\d+\.(?:jpg|png)$/i.test(nomeArquivo)) {
         return false;
     }
@@ -290,31 +285,24 @@ function obterCabecalhoArquivoFotoCarrossel() {
         }
     });
 
-    // Só retorna uma coluna se ela realmente contiver ao menos um arquivo válido.
-    // Assim uma coluna com SIM/NÃO nunca será usada como caminho de imagem.
     return maiorQuantidade > 0 ? melhorCabecalho : "";
 }
 
 function obterUrlImagemCarrossel(valor) {
     const texto = String(valor == null ? "" : valor).trim();
 
-    // Regra SICLAR: só tenta carregar nomes de foto permitidos.
-    // 123.jpg / 123.png são barrados antes de qualquer requisição.
     if (!nomeFotoPermitidoCarrossel(texto)) return "";
 
     const caminhoLimpo = texto
         .replace(/\\/g, "/")
         .replace(/^\.\//, "");
 
-    // URLs completas continuam válidas.
     if (/^https?:\/\//i.test(caminhoLimpo)) {
         return imagensComFalhaCarrossel.has(caminhoLimpo)
             ? ""
             : caminhoLimpo;
     }
 
-    // Aceita tanto "a123.jpg" quanto "imagens/a123.jpg".
-    // Se vier apenas o nome, acrescenta a pasta imagens sem consultar o GitHub antes.
     const caminhoImagem =
         caminhoLimpo.toLowerCase().startsWith("imagens/")
             ? caminhoLimpo
@@ -472,17 +460,6 @@ function selecionarNovoLoteVitrine() {
         return codigo && !produtoTemFoto(produto);
     });
 
-    /*
-      REGRA SICLAR DAS FOTOS:
-      1) enquanto existir qualquer produto COM FOTO VÁLIDA ainda não exibido,
-         a visualização contém SOMENTE produtos com foto;
-      2) a última visualização de fotos pode ter menos cartões e NÃO é
-         completada com produtos sem foto;
-      3) somente depois de esgotar todas as fotos válidas começam os
-         produtos sem foto;
-      4) nomes puramente numéricos, como 123.jpg / 123.png, já são
-         classificados como sem foto por nomeFotoPermitidoCarrossel().
-    */
     let candidatosComFoto = todosComFoto.filter(
         produto => !recentes.has(obterCodigo(produto))
     );
@@ -499,10 +476,6 @@ function selecionarNovoLoteVitrine() {
         );
 
         if (!candidatosSemFoto.length) {
-            /*
-              Terminou também o grupo sem foto. Reinicia o ciclo completo,
-              voltando a priorizar as fotos válidas.
-            */
             codigosRecentesVitrine = [];
             recentes = new Set();
 
@@ -869,26 +842,12 @@ function renderizarPaginaCarrossel() {
                             </span>
 
                             <div class="vitrine-precos">
-                                <div class="vitrine-preco-prazo">
-                                    <small>Preço a prazo</small>
+                                <div class="vitrine-preco-vista">
+                                    <small>Preço</small>
 
                                     <strong>
                                         ${formatarMoeda(
                                             moedaParaNumero(
-                                                produto[hPreco]
-                                            )
-                                        )}
-                                    </strong>
-                                </div>
-
-                                <div class="vitrine-preco-vista">
-                                    <small>
-                                        À vista (4,9% de desconto)
-                                    </small>
-
-                                    <strong>
-                                        ${formatarMoeda(
-                                            calcularPrecoAVista(
                                                 produto[hPreco]
                                             )
                                         )}

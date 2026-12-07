@@ -40,11 +40,10 @@ let adminPedidoSelecionado = null;
 let pedidoConcluidoAtual = null;
 let ultimoPedidoPdfVisualizado = null;
 
-
 let adminUsuario = null;
 
-const DESCONTO_PRECO_A_VISTA = 0.049;
-const FATOR_PRECO_A_VISTA = 1 - DESCONTO_PRECO_A_VISTA;
+const DESCONTO_PRECO_A_VISTA = 0;
+const FATOR_PRECO_A_VISTA = 1;
 let formaPagamentoPedido = "A VISTA";
 
 function normalizarFormaPagamento(valor) {
@@ -53,14 +52,11 @@ function normalizarFormaPagamento(valor) {
 }
 
 function calcularPrecoAVista(precoPrazo) {
-    const valor = moedaParaNumero(precoPrazo);
-    return Math.round((valor * FATOR_PRECO_A_VISTA + Number.EPSILON) * 100) / 100;
+    return moedaParaNumero(precoPrazo);
 }
 
 function obterPrecoPorForma(precoPrazo, forma = formaPagamentoPedido) {
-    return normalizarFormaPagamento(forma) === "A PRAZO"
-        ? moedaParaNumero(precoPrazo)
-        : calcularPrecoAVista(precoPrazo);
+    return moedaParaNumero(precoPrazo);
 }
 
 function rotuloFormaPagamento(forma = formaPagamentoPedido) {

@@ -146,19 +146,9 @@ function voltarParaApresentacao() {
 function iniciarAplicacaoSiclar() {
     try {
         registrarEventosSiclar();
-
-        const apresentacao = document.getElementById("telaApresentacao");
-        const modulo = document.getElementById("moduloCarrossel");
-
-        if (apresentacao) apresentacao.style.display = "block";
-        if (modulo) modulo.style.display = "none";
-
-        carregarCatalogoEmSegundoPlano();
+        abrirCatalogoSiclar("ESTOQUE");
     } catch (erro) {
         console.error("Falha ao iniciar o SICLAR:", erro);
-
-        const status = document.getElementById("statusCatalogoApresentacao");
-        if (status) status.textContent = "Não foi possível preparar o catálogo neste momento.";
     }
 }
 

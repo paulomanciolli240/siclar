@@ -95,8 +95,10 @@ function renderizarDetalhePedido(pedido, itens) {
         </div>
         <div style="overflow-x:auto;"><table class="tabela-itens-pedido"><thead><tr><th>Tipo</th><th>Código</th><th>Descrição</th><th>Qtd.</th><th>Unitário</th><th>Subtotal</th><th>Inclusão</th></tr></thead><tbody>${linhas || '<tr><td colspan="7">Nenhum item encontrado.</td></tr>'}</tbody></table></div>
         <div class="acoes-documento-pedido">
+            <button class="btn btn-whatsapp-pedido" type="button" onclick="enviarPedidoHistoricoWhatsApp('5566984397034', 'Paulo')">💬 WhatsApp Paulo</button>
+            <button class="btn btn-whatsapp-pedido" type="button" onclick="enviarPedidoHistoricoWhatsApp('5566992236417', 'Sivania')">💬 WhatsApp Sivania</button>
+            <button class="btn btn-whatsapp-pedido" type="button" onclick="enviarPedidoHistoricoWhatsApp('5566992389287', 'Agenor')">💬 WhatsApp Agenor</button>
             <button class="btn btn-pdf-pedido" type="button" onclick="baixarPdfPedidoHistorico()">📄 Baixar PDF</button>
-            <button class="btn btn-whatsapp-pedido" type="button" onclick="enviarPedidoHistoricoWhatsApp()">💬 Enviar pelo WhatsApp</button>
         </div>
         ${permite ? `<div class="area-complemento"><h4>Pedido em aberto</h4><p>Os itens existentes são somente para consulta. Você pode acrescentar novos produtos como complemento, sem modificar ou excluir o pedido original.</p><button class="btn" onclick='iniciarComplementoPedido(${JSON.stringify(pedido.NUMERO_PEDIDO)})'>+ Acrescentar complemento</button></div>` : `<div class="aviso-somente-leitura">Pedido ${String(pedido.STATUS || '').toLowerCase()} — somente leitura. Não é possível alterar nem acrescentar produtos.</div>`}
     `;

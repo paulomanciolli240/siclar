@@ -117,9 +117,6 @@ function renderizarProdutosPedido() {
                             <div class="pedido-card-precos">
                                 <div class="pedido-card-preco-principal">${formatarMoeda(precoSelecionado)}</div>
                                 <span class="pedido-card-forma">${rotuloFormaPagamento()}</span>
-                                <div class="pedido-card-preco-secundario">
-                                    Prazo: ${formatarMoeda(precoPrazo)} • Vista: ${formatarMoeda(calcularPrecoAVista(precoPrazo))}
-                                </div>
                             </div>
                             <span class="pedido-card-codigo">Cód. ${codigo}</span>
                         </div>
@@ -219,8 +216,6 @@ function normalizarQuantidadePedido(valor) {
         return null;
     }
 
-    // Até 3 casas decimais: atende unidades e produtos fracionados
-    // sem acumular ruído de ponto flutuante.
     return Math.round(numero * 1000) / 1000;
 }
 
@@ -394,8 +389,6 @@ async function finalizarPedido() {
         };
     });
     const observacao = document.getElementById('pedidoObservacao').value.trim().toUpperCase();
-    // Encaminhamento interno fixo para a empresa.
-    // O backend atual reconhece PAULO e esse cadastro usa o WhatsApp da empresa.
     const vendedor = 'PAULO';
 
     botao.disabled = true;
@@ -469,19 +462,11 @@ function fecharPedidoConcluido() {
     voltarAoCarrosselDoPedido();
 }
 
-
-/*
-  SICLAR — WhatsApp único da empresa
-  O pdf-whatsapp.js é carregado antes deste arquivo.
-  Esta função, carregada depois, substitui a anterior e garante que
-  pedidos concluídos e pedidos do histórico sejam enviados somente para:
-  +55 66 98439-7034
-*/
-function abrirWhatsAppComPedido(dados) {
-    const mensagem = montarMensagemWhatsApp(dados);
-    const numeroEmpresa = "5566984397034";
+function abrirWhatsAppComPedido(dados, numeroDestino = "", nomeDestinatario = "") {
+    const mensagem = montarMensagemWhatsApp(dados, nomeDestinatario);
+    const numeroFinal = String(numeroDestino || EMPRESA_PEDIDO.whatsapp).replace(/\D/g, "");
     const url =
-        `https://wa.me/${numeroEmpresa}?text=${encodeURIComponent(mensagem)}`;
+        `https://wa.me/${numeroFinal}?text=${encodeURIComponent(mensagem)}`;
 
     window.open(
         url,

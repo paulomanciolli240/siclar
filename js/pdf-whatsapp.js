@@ -7,6 +7,12 @@ const EMPRESA_PEDIDO = {
     whatsappExibicao: "(66) 98439-7034"
 };
 
+const VENDEDORES_WHATSAPP = [
+    { nome: "Paulo", whatsapp: "5566984397034", exibicao: "(66) 98439-7034" },
+    { nome: "Sivania", whatsapp: "5566992236417", exibicao: "(66) 99223-6417" },
+    { nome: "Agenor", whatsapp: "5566992389287", exibicao: "(66) 99238-9287" }
+];
+
 function obterClienteDoPedido() {
     return clientePedidoAtual || clienteEncontradoAtual || {};
 }
@@ -261,18 +267,18 @@ function baixarPdfComDados(dados) {
     doc.save(`PEDIDO_${nomeSeguro}_LAR_DOCE_LAR.pdf`);
 }
 
-function montarMensagemWhatsApp(dados) {
+function montarMensagemWhatsApp(dados, nomeDestinatario = "") {
     const nome = valorClienteParaDocumento(dados.cliente, "NOME_COMPLETO", "NOME COMPLETO") || "CLIENTE";
+    const saudacao = nomeDestinatario ? `Olá, ${nomeDestinatario}! Sou ${nome}.` : `Olá! Sou ${nome}.`;
     const linhasItens = dados.itens.map(item =>
         `• ${item.quantidade}x ${item.descricao} (Cód. ${item.codigo}) — ${formatarMoeda(item.subtotal)}`
     );
 
     return [
-        `Olá! Sou ${nome}.`,
+        saudacao,
         "",
         `Acabei de realizar o pedido *${dados.numeroPedido}* pelo SICLAR.`,
         `Status: *${dados.status}*`,
-        dados.vendedor ? `Vendedor escolhido: *${dados.vendedor}*` : "",
         `Forma de pagamento: *${dados.formaPagamento || "A VISTA"}*`,
         "",
         "*Itens do pedido:*",
@@ -285,9 +291,9 @@ function montarMensagemWhatsApp(dados) {
     ].filter(Boolean).join("\n");
 }
 
-function abrirWhatsAppComPedido(dados) {
-    const mensagem = montarMensagemWhatsApp(dados);
-    const numero = String(dados.whatsappVendedor || EMPRESA_PEDIDO.whatsapp).replace(/\D/g, "");
+function abrirWhatsAppComPedido(dados, numeroDestino = "", nomeDestinatario = "") {
+    const mensagem = montarMensagemWhatsApp(dados, nomeDestinatario);
+    const numero = String(numeroDestino || dados.whatsappVendedor || EMPRESA_PEDIDO.whatsapp).replace(/\D/g, "");
     const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
     window.open(url, "_blank", "noopener,noreferrer");
 }
@@ -305,13 +311,13 @@ function baixarPdfPedidoConcluido() {
     }
 }
 
-function enviarPedidoConcluidoWhatsApp() {
+function enviarPedidoConcluidoWhatsApp(numeroDestino = "", nomeDestinatario = "") {
     if (!pedidoConcluidoAtual) {
         alert("Nenhum pedido concluído está disponível para envio.");
         return;
     }
 
-    abrirWhatsAppComPedido(pedidoConcluidoAtual);
+    abrirWhatsAppComPedido(pedidoConcluidoAtual, numeroDestino, nomeDestinatario);
 }
 
 function abrirMeusPedidosAposConclusao() {
@@ -332,11 +338,11 @@ function baixarPdfPedidoHistorico() {
     }
 }
 
-function enviarPedidoHistoricoWhatsApp() {
+function enviarPedidoHistoricoWhatsApp(numeroDestino = "", nomeDestinatario = "") {
     if (!ultimoPedidoPdfVisualizado) {
         alert("Abra um pedido antes de enviar pelo WhatsApp.");
         return;
     }
 
-    abrirWhatsAppComPedido(ultimoPedidoPdfVisualizado);
+    abrirWhatsAppComPedido(ultimoPedidoPdfVisualizado, numeroDestino, nomeDestinatario);
 }
